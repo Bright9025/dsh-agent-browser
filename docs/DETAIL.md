@@ -1,0 +1,3 @@
+The agent browses autonomously in an **isolated Chromium owned by each new Session**: open pages, click, fill forms, read page snapshots, and take screenshots. It is separate from the official right-Sidebar browser and from your everyday Chrome profile.
+
+**Auto is the default.** The browser normally runs off-screen without covering your desktop (its taskbar icon may remain). When you personally need to sign in, enter a verification code, solve a CAPTCHA, or confirm a payment, the agent can call `browser_window` with `show` to bring **that same in-use window** to the front. After you finish, it can hide the window and continue with the logged-in page; cookies and page state are preserved.
