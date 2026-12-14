@@ -11,10 +11,10 @@ Gives every **DeepSeek Harness (DSH)** session its own isolated Playwright brows
 [![License: MIT](https://img.shields.io/badge/License-MIT-22b394.svg)](https://github.com/Bright9025/dsh-agent-browser/blob/main/LICENSE)
 
 [![Node](https://img.shields.io/badge/Node-%E2%89%A520-339933?logo=node.js&logoColor=white)](https://nodejs.org)
-[![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4?logo=windows&logoColor=white)](https://www.microsoft.com/windows/windows-10)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
+[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/bright9025/dsh-agent-browser)
 
-> Current version: **v1.1.1** · [GitHub Releases](https://github.com/Bright9025/dsh-agent-browser/releases) · npm: `@bright9025/dsh-agent-browser`
+> Current version: **v1.1.2** · [GitHub Releases](https://github.com/Bright9025/dsh-agent-browser/releases) · npm: `@bright9025/dsh-agent-browser`
 
 </div>
 
@@ -96,11 +96,11 @@ The plugin depends on official browser packages. Pack the source as a tgz before
 ```bash
 git clone https://github.com/Bright9025/dsh-agent-browser.git
 cd dsh-agent-browser
-mkdir -p release/v1.1.1
-npm pack --pack-destination release/v1.1.1
+mkdir -p release/v1.1.2
+npm pack --pack-destination release/v1.1.2
 ```
 
-Install the generated `release/v1.1.1/bright9025-dsh-agent-browser-1.1.1.tgz` as a DSH bundle. Release packages always live under `release/v<version>/` in the repository root; **the whole `release/` directory is excluded by `.gitignore` and never committed** — it is only for upload as GitHub Release assets. Do not keep the old local `@local/browser-pack` in the same profile: both reserve the same browser provider slot.
+Install the generated `release/v1.1.2/bright9025-dsh-agent-browser-1.1.2.tgz` as a DSH bundle. Release packages always live under `release/v<version>/` in the repository root; **the whole `release/` directory is excluded by `.gitignore` and never committed** — it is only for upload as GitHub Release assets. Do not keep the old local `@local/browser-pack` in the same profile: both reserve the same browser provider slot.
 
 ### After installation
 

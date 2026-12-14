@@ -11,7 +11,7 @@ const pkg = JSON.parse(read('package.json'))
 
 test('发布身份与 npm 元数据一致', () => {
   assert.equal(pkg.name, '@bright9025/dsh-agent-browser')
-  assert.equal(pkg.version, '1.1.1')
+  assert.equal(pkg.version, '1.1.2')
   assert.equal(pkg.author, 'Bright9025')
   assert.equal(pkg.license, 'MIT')
   assert.equal(pkg.private, undefined)
@@ -110,14 +110,15 @@ test('许可证与双语文档包含当前版本', () => {
     'npm/v/@bright9025/dsh-agent-browser?logo=npm&color=cb3837',
     'License-MIT-22b394.svg',
     'Node-%E2%89%A520-339933',
-    'Windows-10%20%2F%2011-0078d4',
     'Conventional%20Commits-1.0.0-%23FE5196',
+    'dsh-plugin.org/badges/listed.svg',
   ]
   for (const relative of ['README.md', 'README.en.md']) {
     const text = read(relative)
-    assert.match(text, /v1\.1\.1/)
+    assert.match(text, /v1\.1\.2/)
     assert.match(text, /@bright9025\/dsh-agent-browser/)
     for (const badge of badgePaths) assert.ok(text.includes(badge), `${relative}: ${badge}`)
+    assert.ok(!text.includes('img.shields.io/badge/Windows-'), `${relative}: Windows badge must stay removed`)
   }
 })
 
@@ -133,6 +134,6 @@ test('发布包统一放 release 目录且整个目录被 git 忽略', () => {
   assert.ok(lines.includes('release/'), '.gitignore must exclude the whole release/ directory')
   const rootEntries = fs.readdirSync(root)
   assert.deepEqual(rootEntries.filter(name => name.endsWith('.tgz')), [], 'no tarballs may live in the repository root')
-  assert.match(read('README.md'), /npm pack --pack-destination release\/v1\.1\.1/)
-  assert.match(read('README.en.md'), /npm pack --pack-destination release\/v1\.1\.1/)
+  assert.match(read('README.md'), /npm pack --pack-destination release\/v1\.1\.2/)
+  assert.match(read('README.en.md'), /npm pack --pack-destination release\/v1\.1\.2/)
 })
