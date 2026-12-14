@@ -14,7 +14,7 @@
 [![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4?logo=windows&logoColor=white)](https://www.microsoft.com/windows/windows-10)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
 
-> 当前版本：**v1.1.0** · [GitHub Releases](https://github.com/Bright9025/dsh-agent-browser/releases) · npm：`@bright9025/dsh-agent-browser`
+> 当前版本：**v1.1.1** · [GitHub Releases](https://github.com/Bright9025/dsh-agent-browser/releases) · npm：`@bright9025/dsh-agent-browser`
 
 </div>
 
@@ -98,7 +98,7 @@ cd dsh-agent-browser
 npm pack
 ```
 
-然后把生成的 `bright9025-dsh-agent-browser-1.1.0.tgz` 安装为 DSH bundle。不要同时在 profile 中保留旧的本地 `@local/browser-pack`，两者注册同一个浏览器提供方会冲突。
+然后把生成的 `bright9025-dsh-agent-browser-1.1.1.tgz` 安装为 DSH bundle。不要同时在 profile 中保留旧的本地 `@local/browser-pack`，两者注册同一个浏览器提供方会冲突。
 
 ### 安装后检查
 

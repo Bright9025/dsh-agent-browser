@@ -11,7 +11,7 @@ const pkg = JSON.parse(read('package.json'))
 
 test('发布身份与 npm 元数据一致', () => {
   assert.equal(pkg.name, '@bright9025/dsh-agent-browser')
-  assert.equal(pkg.version, '1.1.0')
+  assert.equal(pkg.version, '1.1.1')
   assert.equal(pkg.author, 'Bright9025')
   assert.equal(pkg.license, 'MIT')
   assert.equal(pkg.private, undefined)
@@ -115,7 +115,7 @@ test('许可证与双语文档包含当前版本', () => {
   ]
   for (const relative of ['README.md', 'README.en.md']) {
     const text = read(relative)
-    assert.match(text, /v1\.1\.0/)
+    assert.match(text, /v1\.1\.1/)
     assert.match(text, /@bright9025\/dsh-agent-browser/)
     for (const badge of badgePaths) assert.ok(text.includes(badge), `${relative}: ${badge}`)
   }
