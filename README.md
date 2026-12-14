@@ -64,7 +64,8 @@ dsh-agent-browser/
 ├── LICENSE                   # MIT
 ├── CONTRIBUTING.md           # 贡献指南
 ├── README.md                 # 本文件
-└── README.en.md              # English README
+├── README.en.md              # English README
+└── release/                  # 本地发布包（按 v<版本>/ 存放，整个目录被 .gitignore 排除，不进 Git）
 ```
 
 ## 🚀 快速开始
@@ -95,10 +96,11 @@ dsh plugin --profile <profile> add @bright9025/dsh-agent-browser
 ```bash
 git clone https://github.com/Bright9025/dsh-agent-browser.git
 cd dsh-agent-browser
-npm pack
+mkdir -p release/v1.1.1
+npm pack --pack-destination release/v1.1.1
 ```
 
-然后把生成的 `bright9025-dsh-agent-browser-1.1.1.tgz` 安装为 DSH bundle。不要同时在 profile 中保留旧的本地 `@local/browser-pack`，两者注册同一个浏览器提供方会冲突。
+然后把生成的 `release/v1.1.1/bright9025-dsh-agent-browser-1.1.1.tgz` 安装为 DSH bundle。发布包统一放在仓库根目录的 `release/v<版本>/`，**整个 `release/` 被 `.gitignore` 排除、不进 Git**，只作为 GitHub Release 附件上传。不要同时在 profile 中保留旧的本地 `@local/browser-pack`，两者注册同一个浏览器提供方会冲突。
 
 ### 安装后检查
 

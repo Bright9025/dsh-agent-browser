@@ -127,3 +127,12 @@ test('Windows 窗口辅助脚本通过 PowerShell 语法解析', { skip: process
   const result = spawnSync('powershell.exe', ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', command], { encoding: 'utf8' })
   assert.equal(result.status, 0, result.stderr)
 })
+
+test('发布包统一放 release 目录且整个目录被 git 忽略', () => {
+  const lines = read('.gitignore').split(/\r?\n/)
+  assert.ok(lines.includes('release/'), '.gitignore must exclude the whole release/ directory')
+  const rootEntries = fs.readdirSync(root)
+  assert.deepEqual(rootEntries.filter(name => name.endsWith('.tgz')), [], 'no tarballs may live in the repository root')
+  assert.match(read('README.md'), /npm pack --pack-destination release\/v1\.1\.1/)
+  assert.match(read('README.en.md'), /npm pack --pack-destination release\/v1\.1\.1/)
+})

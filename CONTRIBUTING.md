@@ -24,7 +24,7 @@ cd dsh-agent-browser
 npm test
 ```
 
-测试是纯静态/语法检查，直接使用 Node 内置模块，不需要 `npm install`。在 DSH 中进行集成测试时，先用 `npm pack` 生成 tgz，再把 tarball 安装到测试 profile；不要与旧的 `@local/browser-pack` 同时启用，它们会争用同一个浏览器提供方位。
+测试是纯静态/语法检查，直接使用 Node 内置模块，不需要 `npm install`。在 DSH 中进行集成测试时，先建 `release/v<版本>/`，再用 `npm pack --pack-destination release/v<版本>` 生成 tgz，并从该目录的 tarball 安装到测试 profile；不要与旧的 `@local/browser-pack` 同时启用，它们会争用同一个浏览器提供方位。
 
 ## 修改后如何验证
 
@@ -59,7 +59,7 @@ docs: 更新 npm 安装说明
 test: 覆盖三处包名一致性
 ```
 
-- 不要提交 `node_modules/`、`*.tgz`、日志、快照、临时脚本或真实浏览器数据。
+- 不要提交 `node_modules/`、`release/` 整个目录、`*.tgz`、日志、快照、临时脚本或真实浏览器数据。用来发 GitHub Release 的打包文件统一放 `release/v<版本>/`，该目录在 `.gitignore` 中整体排除，只作为 Release 附件上传。
 - 提交前同步 `main`，解决冲突后再发起 PR；已推送的历史不擅自改写。
 
 ## Pull Request 检查清单

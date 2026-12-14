@@ -64,7 +64,8 @@ dsh-agent-browser/
 ├── LICENSE                   # MIT
 ├── CONTRIBUTING.md           # Contribution guide
 ├── README.md                 # Chinese README
-└── README.en.md              # This file
+├── README.en.md              # This file
+└── release/                  # Local release packages (v<version>/; the whole directory is .gitignore'd and untracked)
 ```
 
 ## 🚀 Quick start
@@ -95,10 +96,11 @@ The plugin depends on official browser packages. Pack the source as a tgz before
 ```bash
 git clone https://github.com/Bright9025/dsh-agent-browser.git
 cd dsh-agent-browser
-npm pack
+mkdir -p release/v1.1.1
+npm pack --pack-destination release/v1.1.1
 ```
 
-Install the generated `bright9025-dsh-agent-browser-1.1.1.tgz` as a DSH bundle. Do not keep the old local `@local/browser-pack` in the same profile: both reserve the same browser provider slot.
+Install the generated `release/v1.1.1/bright9025-dsh-agent-browser-1.1.1.tgz` as a DSH bundle. Release packages always live under `release/v<version>/` in the repository root; **the whole `release/` directory is excluded by `.gitignore` and never committed** — it is only for upload as GitHub Release assets. Do not keep the old local `@local/browser-pack` in the same profile: both reserve the same browser provider slot.
 
 ### After installation
 
