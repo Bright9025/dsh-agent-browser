@@ -6,6 +6,14 @@
 
 Gives every **DeepSeek Harness (DSH)** session its own isolated Playwright browser. When you need to sign in, the agent can hand **that same browser window** to you, then hide it and continue.
 
+[![DeepSeek Harness 0.3.0-rc.2](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.2-4f7cf7)](https://github.com/deepseek-ai/deepseek-harness)
+[![npm](https://img.shields.io/npm/v/@bright9025/dsh-agent-browser?logo=npm&color=cb3837)](https://www.npmjs.com/package/@bright9025/dsh-agent-browser)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22b394.svg)](https://github.com/Bright9025/dsh-agent-browser/blob/main/LICENSE)
+
+[![Node](https://img.shields.io/badge/Node-%E2%89%A520-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4?logo=windows&logoColor=white)](https://www.microsoft.com/windows/windows-10)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
+
 > Current version: **v1.1.0** · [GitHub Releases](https://github.com/Bright9025/dsh-agent-browser/releases) · npm: `@bright9025/dsh-agent-browser`
 
 </div>

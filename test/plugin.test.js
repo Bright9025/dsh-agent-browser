@@ -105,10 +105,19 @@ test('源码通过 Node 语法检查且不包含个人绝对路径', () => {
 test('许可证与双语文档包含当前版本', () => {
   assert.match(read('LICENSE'), /^MIT License/)
   assert.match(read('LICENSE'), /Copyright \(c\) 2026 Bright9025/)
+  const badgePaths = [
+    'DeepSeek%20Harness-0.3.0--rc.2-4f7cf7',
+    'npm/v/@bright9025/dsh-agent-browser?logo=npm&color=cb3837',
+    'License-MIT-22b394.svg',
+    'Node-%E2%89%A520-339933',
+    'Windows-10%20%2F%2011-0078d4',
+    'Conventional%20Commits-1.0.0-%23FE5196',
+  ]
   for (const relative of ['README.md', 'README.en.md']) {
     const text = read(relative)
     assert.match(text, /v1\.1\.0/)
     assert.match(text, /@bright9025\/dsh-agent-browser/)
+    for (const badge of badgePaths) assert.ok(text.includes(badge), `${relative}: ${badge}`)
   }
 })
 
