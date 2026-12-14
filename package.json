@@ -1,0 +1,71 @@
+{
+  "name": "@bright9025/dsh-agent-browser",
+  "version": "1.1.0",
+  "description": "A DeepSeek Harness plugin that gives each session an isolated Playwright browser and lets the agent hand the same window to the user for login.",
+  "author": "Bright9025",
+  "license": "MIT",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "browser",
+    "browser-automation",
+    "playwright",
+    "mcp",
+    "login"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bright9025/dsh-agent-browser.git"
+  },
+  "homepage": "https://github.com/Bright9025/dsh-agent-browser#readme",
+  "bugs": {
+    "url": "https://github.com/Bright9025/dsh-agent-browser/issues"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "0.3.0-rc.2"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./src/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-browser-use": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-experimental-browser-use-playwright-mcp": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-experimental-browser-use-runtime": "0.3.0-rc.2"
+  },
+  "files": [
+    "src/*.js",
+    "src/window-helper.ps1",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs/DETAIL.md",
+    "docs/DETAIL.zh.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

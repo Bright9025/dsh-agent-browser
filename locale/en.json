@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Agent Browser",
+    "description": "Gives the agent isolated per-session Playwright browser tools, with a window preference on the plugin page: Auto (the agent brings the same window forward when you need to sign in), Headless, or Visible. It does not drive the official right-Sidebar browser.",
+    "detail": "docs/DETAIL.md"
+  }
+}

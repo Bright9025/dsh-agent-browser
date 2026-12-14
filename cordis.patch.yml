@@ -1,0 +1,17 @@
+# Agent-owned browser automation only: each active Session gets its own
+# isolated Chromium. This package's Host half mounts the Playwright MCP
+# provider with an Auto / Headless / Visible window preference, and its Client
+# half renders that preference on the bundle's Plugins page.
+# The human-facing right-Sidebar browser is a separate official feature and is
+# intentionally not touched by this bundle.
+- insert:
+    - id: browser-use
+      name: '@deepseek-ai/dsh-browser-use'
+    - id: agent-browser
+      name: '@bright9025/dsh-agent-browser'
+      config:
+        # auto = off-screen by default; the model may reveal this same headed
+        # window with browser_window(show) for login and other manual steps.
+        # Also accepts true (headless) or false (always visible).
+        headless: auto
+        executablePath: 'C:\Program Files\Google\Chrome\Application\chrome.exe'
