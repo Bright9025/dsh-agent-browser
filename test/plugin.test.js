@@ -33,7 +33,7 @@ test('Host、Client、locale 与图标导出文件存在', () => {
     if (relative.includes('*')) continue
     assert.equal(fs.existsSync(path.join(root, relative)), true, relative)
   }
-  for (const relative of ['src/index.js', 'src/client.js', 'src/window-helper.ps1', 'cordis.patch.yml', 'locale/zh.json', 'locale/en.json', 'docs/DETAIL.zh.md', 'docs/DETAIL.md', 'icon.svg', 'README.md', 'README.en.md', 'LICENSE']) {
+  for (const relative of ['src/index.js', 'src/client.js', 'src/window-helper.ps1', 'cordis.patch.yml', 'locale/zh.json', 'locale/en.json', 'docs/DETAIL.zh.md', 'docs/DETAIL.md', 'docs/RELEASE.md', 'icon.svg', 'README.md', 'README.en.md', 'LICENSE']) {
     assert.equal(fs.existsSync(path.join(root, relative)), true, relative)
   }
   for (const locale of ['zh', 'en']) {
@@ -136,4 +136,13 @@ test('发布包统一放 release 目录且整个目录被 git 忽略', () => {
   assert.deepEqual(rootEntries.filter(name => name.endsWith('.tgz')), [], 'no tarballs may live in the repository root')
   assert.match(read('README.md'), /npm pack --pack-destination release\/v1\.1\.3/)
   assert.match(read('README.en.md'), /npm pack --pack-destination release\/v1\.1\.3/)
+})
+
+test('发布说明模板要求标注当前适配的 DSH 版本与升级顺序', () => {
+  const release = read('docs/RELEASE.md')
+  assert.match(release, /适用 DSH 版本/)
+  assert.match(release, /先升级 DSH.*再更新插件|先将 DeepSeek Harness 升级.*再把本插件更新/)
+  assert.match(release, /0\.3\.0-rc\.3/)
+  assert.match(release, /0\.3\.0-rc\.2/)
+  assert.match(read('CONTRIBUTING.md'), /docs\/RELEASE\.md/)
 })
