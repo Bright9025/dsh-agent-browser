@@ -4,7 +4,7 @@
  * Mounts the per-Session Playwright MCP browser provider and adds the
  * `browser_window` tool used by the "auto" window preference. The lifecycle
  * below is adapted from @deepseek-ai/dsh-experimental-browser-use-runtime
- * 0.3.0-rc.2 (MIT, DeepSeek) so the window preference can choose how each
+ * 0.3.0-rc.3 (MIT, DeepSeek) so the window preference can choose how each
  * Session's Chromium is launched. Non-auto modes launch exactly like the
  * official provider; auto mode launches a headed browser off-screen and lets
  * the model reveal or hide that same window without losing page/login state.

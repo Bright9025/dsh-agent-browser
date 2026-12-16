@@ -6,7 +6,7 @@
 
 Gives every **DeepSeek Harness (DSH)** session its own isolated Playwright browser. When you need to sign in, the agent can hand **that same browser window** to you, then hide it and continue.
 
-[![DeepSeek Harness 0.3.0-rc.2](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.2-4f7cf7)](https://github.com/deepseek-ai/deepseek-harness)
+[![DeepSeek Harness 0.3.0-rc.3](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.3-4f7cf7)](https://github.com/deepseek-ai/deepseek-harness)
 [![npm](https://img.shields.io/npm/v/@bright9025/dsh-agent-browser?logo=npm&color=cb3837)](https://www.npmjs.com/package/@bright9025/dsh-agent-browser)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22b394.svg)](https://github.com/Bright9025/dsh-agent-browser/blob/main/LICENSE)
 
@@ -14,7 +14,7 @@ Gives every **DeepSeek Harness (DSH)** session its own isolated Playwright brows
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/bright9025/dsh-agent-browser)
 
-> Current version: **v1.1.2** · [GitHub Releases](https://github.com/Bright9025/dsh-agent-browser/releases) · npm: `@bright9025/dsh-agent-browser`
+> Current version: **v1.1.3** · [GitHub Releases](https://github.com/Bright9025/dsh-agent-browser/releases) · npm: `@bright9025/dsh-agent-browser`
 
 </div>
 
@@ -27,7 +27,7 @@ Gives every **DeepSeek Harness (DSH)** session its own isolated Playwright brows
 - 🎛️ **Native preferences UI** – Switch modes directly on the DSH plugin detail page, with host theme styling, Chinese/English copy, keyboard support, and save-failure feedback.
 - 🧩 **Full browser toolset** – Keeps the 24 upstream `mcp__playwright-mcp__browser_*` tools and adds one lightweight `browser_window` control.
 - 🛡️ **Session isolation** – Does not read the official right-Sidebar browser or take over your everyday Chrome. Window control only targets the calling Session's own browser process.
-- ⚡ **No build step** – Host, Client, and the window helper are directly loadable source. The only runtime dependencies are the official DSH browser packages for `0.3.0-rc.2`.
+- ⚡ **No build step** – Host, Client, and the window helper are directly loadable source. The only runtime dependencies are the official DSH browser packages for `0.3.0-rc.3`.
 
 ## 🧭 Architecture
 
@@ -38,7 +38,7 @@ Gives every **DeepSeek Harness (DSH)** session its own isolated Playwright brows
 | Window helper | `src/window-helper.ps1` | Runs only for `browser_window`; finds this Session's Chromium main window by its unique marker and moves it on/off screen or reports status |
 | Bundle patch | `cordis.patch.yml` | Inserts the official browser-use registry and this plugin row with `headless: auto` |
 
-- The Host lifecycle is adapted from the MIT-licensed official experimental package `@deepseek-ai/dsh-experimental-browser-use-runtime@0.3.0-rc.2`; see the file header.
+- The Host lifecycle is adapted from the MIT-licensed official experimental package `@deepseek-ai/dsh-experimental-browser-use-runtime@0.3.0-rc.3`; see the file header.
 - **Auto is not true headless.** It starts a headed Chromium placed off-screen. It is still a headed process and may leave a taskbar icon. Choose **Headless** for fully unattended work.
 - Auto mode uses a per-Session temporary `--config`; Headless and Visible use the official provider's launch flags.
 
@@ -72,7 +72,7 @@ dsh-agent-browser/
 
 ### Requirements
 
-- **DSH Desktop `0.3.0-rc.2`** — the exact version this release is adapted to and tested on
+- **DSH Desktop `0.3.0-rc.3`** — the exact version this release is adapted to and tested on
 - **Windows 10 / 11** — the Auto window show/hide feature uses Windows PowerShell and `user32.dll`
 - Google Chrome installed; the default executable path is `C:\Program Files\Google\Chrome\Application\chrome.exe`
 - End users do not need a separate Node.js install. Node.js ≥ 20 is only needed for development and tests
@@ -96,11 +96,11 @@ The plugin depends on official browser packages. Pack the source as a tgz before
 ```bash
 git clone https://github.com/Bright9025/dsh-agent-browser.git
 cd dsh-agent-browser
-mkdir -p release/v1.1.2
-npm pack --pack-destination release/v1.1.2
+mkdir -p release/v1.1.3
+npm pack --pack-destination release/v1.1.3
 ```
 
-Install the generated `release/v1.1.2/bright9025-dsh-agent-browser-1.1.2.tgz` as a DSH bundle. Release packages always live under `release/v<version>/` in the repository root; **the whole `release/` directory is excluded by `.gitignore` and never committed** — it is only for upload as GitHub Release assets. Do not keep the old local `@local/browser-pack` in the same profile: both reserve the same browser provider slot.
+Install the generated `release/v1.1.3/bright9025-dsh-agent-browser-1.1.3.tgz` as a DSH bundle. Release packages always live under `release/v<version>/` in the repository root; **the whole `release/` directory is excluded by `.gitignore` and never committed** — it is only for upload as GitHub Release assets. Do not keep the old local `@local/browser-pack` in the same profile: both reserve the same browser provider slot.
 
 ### After installation
 
@@ -205,7 +205,7 @@ Suggested manual checks before a release:
 
 ## ⚠️ Known limitations
 
-- **Experimental foundation** — depends on official experimental browser packages pinned to `0.3.0-rc.2`. After a DSH upgrade, adapt against the new runtime and Client APIs; changing version numbers alone is not enough.
+- **Experimental foundation** — depends on official experimental browser packages pinned to `0.3.0-rc.3`. After a DSH upgrade, adapt against the new runtime and Client APIs; changing version numbers alone is not enough.
 - **Windows-only Auto window control** — showing and hiding the Auto window uses Windows APIs. Use Headless or Visible on other systems.
 - **Auto is not headless** — off-screen Chromium is still a headed process, uses more resources than true headless, and may keep a taskbar icon.
 - **The model must initiate the handoff** — the plugin does not detect login pages or force a popup. Whether to call `show` is the model's decision from the tool instructions and your request. If it does not offer, explicitly ask it to show the browser window.

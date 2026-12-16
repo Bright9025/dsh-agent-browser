@@ -6,7 +6,7 @@
 
 为 **DeepSeek Harness（DSH）** 的每个会话提供一个隔离的 Playwright 浏览器；需要你登录时，智能体可以把**同一个浏览器窗口**交给你，完成后再隐藏继续。
 
-[![DeepSeek Harness 0.3.0-rc.2](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.2-4f7cf7)](https://github.com/deepseek-ai/deepseek-harness)
+[![DeepSeek Harness 0.3.0-rc.3](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.3-4f7cf7)](https://github.com/deepseek-ai/deepseek-harness)
 [![npm](https://img.shields.io/npm/v/@bright9025/dsh-agent-browser?logo=npm&color=cb3837)](https://www.npmjs.com/package/@bright9025/dsh-agent-browser)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22b394.svg)](https://github.com/Bright9025/dsh-agent-browser/blob/main/LICENSE)
 
@@ -14,7 +14,7 @@
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/bright9025/dsh-agent-browser)
 
-> 当前版本：**v1.1.2** · [GitHub Releases](https://github.com/Bright9025/dsh-agent-browser/releases) · npm：`@bright9025/dsh-agent-browser`
+> 当前版本：**v1.1.3** · [GitHub Releases](https://github.com/Bright9025/dsh-agent-browser/releases) · npm：`@bright9025/dsh-agent-browser`
 
 </div>
 
@@ -27,7 +27,7 @@
 - 🎛️ **原生偏好设置** – 在 DSH 的插件详情页内直接切换，样式跟随宿主主题，中英双语、键盘可操作、保存失败有提示。
 - 🧩 **完整浏览器工具** – 沿用上游 24 个 `mcp__playwright-mcp__browser_*` 工具，另加一个轻量的 `browser_window` 窗口控制工具。
 - 🛡️ **会话隔离** – 不读取官方右侧栏浏览器，也不接管你的日常 Chrome；窗口控制只匹配当前会话自己的浏览器进程。
-- ⚡ **无需构建** – Host、Client 与窗口辅助脚本都是可直接运行的源码；只依赖 DSH `0.3.0-rc.2` 对应的官方浏览器包。
+- ⚡ **无需构建** – Host、Client 与窗口辅助脚本都是可直接运行的源码；只依赖 DSH `0.3.0-rc.3` 对应的官方浏览器包。
 
 ## 🧭 架构
 
@@ -38,7 +38,7 @@
 | 窗口辅助 | `src/window-helper.ps1` | 只在调用 `browser_window` 时运行；按会话唯一标记定位本次 Chromium 主窗口，移动到屏幕内/外或查询状态 |
 | 组合补丁 | `cordis.patch.yml` | 插入官方浏览器注册表与本插件行，默认 `headless: auto` |
 
-- Host 基于官方实验包 `@deepseek-ai/dsh-experimental-browser-use-runtime@0.3.0-rc.2` 的会话级实现扩展而来（MIT，见文件头注释）。
+- Host 基于官方实验包 `@deepseek-ai/dsh-experimental-browser-use-runtime@0.3.0-rc.3` 的会话级实现扩展而来（MIT，见文件头注释）。
 - **自动模式不是真正的 headless**：它启动有界面的 Chromium，但默认放在屏幕外；仍是 headed 进程，任务栏可能保留图标。完全不需要人工接管时请选择“无头”。
 - 自动模式使用每会话独立的临时 `--config`；无头和可见模式沿用官方提供方的启动参数。
 
@@ -72,7 +72,7 @@ dsh-agent-browser/
 
 ### 环境要求
 
-- **DSH Desktop `0.3.0-rc.2`**（当前精确适配并验证的版本）
+- **DSH Desktop `0.3.0-rc.3`**（当前精确适配并验证的版本）
 - **Windows 10 / 11**：仅“自动”模式的窗口显隐依赖 Windows PowerShell 与 `user32.dll`
 - 系统已安装 Google Chrome；默认路径 `C:\Program Files\Google\Chrome\Application\chrome.exe`，不同则修改配置
 - 使用和安装插件不需要单独安装 Node.js；仅开发与测试需要 Node.js ≥ 20
@@ -96,11 +96,11 @@ dsh plugin --profile <profile> add @bright9025/dsh-agent-browser
 ```bash
 git clone https://github.com/Bright9025/dsh-agent-browser.git
 cd dsh-agent-browser
-mkdir -p release/v1.1.2
-npm pack --pack-destination release/v1.1.2
+mkdir -p release/v1.1.3
+npm pack --pack-destination release/v1.1.3
 ```
 
-然后把生成的 `release/v1.1.2/bright9025-dsh-agent-browser-1.1.2.tgz` 安装为 DSH bundle。发布包统一放在仓库根目录的 `release/v<版本>/`，**整个 `release/` 被 `.gitignore` 排除、不进 Git**，只作为 GitHub Release 附件上传。不要同时在 profile 中保留旧的本地 `@local/browser-pack`，两者注册同一个浏览器提供方会冲突。
+然后把生成的 `release/v1.1.3/bright9025-dsh-agent-browser-1.1.3.tgz` 安装为 DSH bundle。发布包统一放在仓库根目录的 `release/v<版本>/`，**整个 `release/` 被 `.gitignore` 排除、不进 Git**，只作为 GitHub Release 附件上传。不要同时在 profile 中保留旧的本地 `@local/browser-pack`，两者注册同一个浏览器提供方会冲突。
 
 ### 安装后检查
 
@@ -205,7 +205,7 @@ npm pack --dry-run
 
 ## ⚠️ 已知限制
 
-- **实验基础**：依赖 DSH 官方实验性浏览器包并精确锁定 `0.3.0-rc.2`；DSH 升级后必须对照新版 runtime 与 Client API 适配，不能只改版本号。
+- **实验基础**：依赖 DSH 官方实验性浏览器包并精确锁定 `0.3.0-rc.3`；DSH 升级后必须对照新版 runtime 与 Client API 适配，不能只改版本号。
 - **Windows 自动窗口**：自动模式的窗口显隐只支持 Windows；其他系统请使用无头或可见模式。
 - **自动不是无头**：屏幕外仍是 headed Chromium，资源占用高于真正 headless，任务栏可能保留图标。
 - **需要模型主动调用**：插件不检测登录页，也没有强制弹窗规则；是否 `show` 由模型依据工具说明和用户请求决定。如果模型没有主动显示，直接要求“显示浏览器窗口”。
