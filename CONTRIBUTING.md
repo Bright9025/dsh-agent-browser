@@ -13,7 +13,7 @@
 
 ## 开发环境
 
-- DeepSeek Harness（DSH）Desktop **`0.3.0-rc.3`**
+- DeepSeek Harness（DSH）Desktop **`0.4.0-rc.1`**
 - Windows 10 / 11（验证“自动窗口”的显示与隐藏需要）
 - 系统安装 Google Chrome（默认使用标准安装路径）
 - Node.js ≥ 20（仅运行测试，无需安装依赖或构建）
@@ -67,7 +67,7 @@ test: 覆盖三处包名一致性
 - [ ] 已关联对应 Issue（如有）
 - [ ] `npm test` 全部通过
 - [ ] `npm pack --dry-run` 内容正确，没有额外文件
-- [ ] 在 DSH `0.3.0-rc.3` 上验证了受影响的三档偏好与自动窗口流程（若涉及运行行为）
+- [ ] 在 DSH `0.4.0-rc.1` 上验证了受影响的三档偏好与自动窗口流程（若涉及运行行为）
 - [ ] 中英文 README、DETAIL 与实际行为同步
 - [ ] 升级版本的 GitHub Release 正文最顶部写明当前适配的 DSH 版本、先升级 DSH 再更新插件的顺序，以及旧 DSH 用户应停留的上一版插件号（模板见 [`docs/RELEASE.md`](./docs/RELEASE.md)）
 - [ ] 没有个人数据、凭据、日志、构建产物或探针快照
@@ -75,7 +75,7 @@ test: 覆盖三处包名一致性
 
 ## 发布说明
 
-插件精确依赖 DSH 版本。每次发布（尤其是适配新 DSH 的升级版本）都必须按 [`docs/RELEASE.md`](./docs/RELEASE.md) 在 GitHub Release 正文第一段列出“适用 DSH 版本”和升级顺序。示例：`1.1.3` 只适用于 DSH `0.3.0-rc.3`，仍在使用 `0.3.0-rc.2` 的用户必须留在 `1.1.2`；先升级 DSH，再更新插件。不要让未升级 DSH 的用户误更插件。
+插件精确依赖 DSH 版本。每次发布（尤其是适配新 DSH 的升级版本）都必须按 [`docs/RELEASE.md`](./docs/RELEASE.md) 在 GitHub Release 正文第一段列出“适用 DSH 版本”和升级顺序。示例：`1.1.4` 只适用于 DSH `0.4.0-rc.1`，仍在使用 `0.3.0-rc.3` 的用户必须留在 `1.1.3`；先升级 DSH，再更新插件。不要让未升级 DSH 的用户误更插件。
 
 ## 许可证
 
