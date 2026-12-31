@@ -1,6 +1,6 @@
 {
   "name": "@bright9025/dsh-agent-browser",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "A DeepSeek Harness plugin that gives each session an isolated Playwright browser and lets the agent hand the same window to the user for login.",
   "author": "Bright9025",
   "license": "MIT",
@@ -28,7 +28,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": "0.4.0-rc.1"
+    "dsh": "0.4.0-rc.2"
   },
   "exports": {
     ".": "./src/index.js",
@@ -37,9 +37,9 @@
     "./icon": "./icon.svg"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-browser-use": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-experimental-browser-use-playwright-mcp": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-experimental-browser-use-runtime": "0.4.0-rc.1"
+    "@deepseek-ai/dsh-browser-use": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-experimental-browser-use-playwright-mcp": "0.4.0-rc.2",
+    "@deepseek-ai/dsh-experimental-browser-use-runtime": "0.4.0-rc.2"
   },
   "files": [
     "src/*.js",
