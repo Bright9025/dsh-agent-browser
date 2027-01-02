@@ -11,7 +11,7 @@ const pkg = JSON.parse(read('package.json'))
 
 test('发布身份与 npm 元数据一致', () => {
   assert.equal(pkg.name, '@bright9025/dsh-agent-browser')
-  assert.equal(pkg.version, '1.1.5')
+  assert.equal(pkg.version, '1.1.6')
   assert.equal(pkg.author, 'Bright9025')
   assert.equal(pkg.license, 'MIT')
   assert.equal(pkg.private, undefined)
@@ -20,11 +20,11 @@ test('发布身份与 npm 元数据一致', () => {
   assert.equal(pkg.homepage, 'https://github.com/Bright9025/dsh-agent-browser#readme')
   assert.equal(pkg.bugs?.url, 'https://github.com/Bright9025/dsh-agent-browser/issues')
   assert.equal(pkg.scripts?.test, 'node --test')
-  assert.equal(pkg.engines?.dsh, '0.4.0-rc.2')
+  assert.equal(pkg.engines?.dsh, '0.4.1-alpha.2')
   assert.deepEqual(pkg.dependencies, {
-    '@deepseek-ai/dsh-browser-use': '0.4.0-rc.2',
-    '@deepseek-ai/dsh-experimental-browser-use-playwright-mcp': '0.4.0-rc.2',
-    '@deepseek-ai/dsh-experimental-browser-use-runtime': '0.4.0-rc.2',
+    '@deepseek-ai/dsh-browser-use': '0.4.1-alpha.2',
+    '@deepseek-ai/dsh-experimental-browser-use-playwright-mcp': '0.4.1-alpha.2',
+    '@deepseek-ai/dsh-experimental-browser-use-runtime': '0.4.1-alpha.2',
   })
 })
 
@@ -106,7 +106,7 @@ test('许可证与双语文档包含当前版本', () => {
   assert.match(read('LICENSE'), /^MIT License/)
   assert.match(read('LICENSE'), /Copyright \(c\) 2026 Bright9025/)
   const badgePaths = [
-    'DeepSeek%20Harness-0.4.0--rc.2-4f7cf7',
+    'DeepSeek%20Harness-0.4.1--alpha.2-4f7cf7',
     'npm/v/@bright9025/dsh-agent-browser?logo=npm&color=cb3837',
     'License-MIT-22b394.svg',
     'Node-%E2%89%A520-339933',
@@ -115,7 +115,7 @@ test('许可证与双语文档包含当前版本', () => {
   ]
   for (const relative of ['README.md', 'README.en.md']) {
     const text = read(relative)
-    assert.match(text, /v1\.1\.5/)
+    assert.match(text, /v1\.1\.6/)
     assert.match(text, /@bright9025\/dsh-agent-browser/)
     for (const badge of badgePaths) assert.ok(text.includes(badge), `${relative}: ${badge}`)
     assert.ok(!text.includes('img.shields.io/badge/Windows-'), `${relative}: Windows badge must stay removed`)
@@ -134,8 +134,8 @@ test('发布包统一放 release 目录且整个目录被 git 忽略', () => {
   assert.ok(lines.includes('release/'), '.gitignore must exclude the whole release/ directory')
   const rootEntries = fs.readdirSync(root)
   assert.deepEqual(rootEntries.filter(name => name.endsWith('.tgz')), [], 'no tarballs may live in the repository root')
-  assert.match(read('README.md'), /npm pack --pack-destination release\/v1\.1\.5/)
-  assert.match(read('README.en.md'), /npm pack --pack-destination release\/v1\.1\.5/)
+  assert.match(read('README.md'), /npm pack --pack-destination release\/v1\.1\.6/)
+  assert.match(read('README.en.md'), /npm pack --pack-destination release\/v1\.1\.6/)
 })
 
 test('发布说明模板要求标注当前适配的 DSH 版本与升级顺序', () => {
